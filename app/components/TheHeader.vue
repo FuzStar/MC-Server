@@ -5,6 +5,7 @@ const nav = [
   { label: '世界', to: '/#servers' },
   { label: '加入', to: '/join' },
   { label: '规则', to: '/rules' },
+  { label: '封禁公示', to: '/bans' },
   { label: '赞助', to: '/sponsor' },
 ]
 </script>

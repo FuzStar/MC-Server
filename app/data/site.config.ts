@@ -52,6 +52,13 @@ export const site = {
     /** 档位与赞助名单见 app/data/sponsor.ts */
   },
 
+  /** 封禁公示接口（LiteBans，服务见 services/ban-api，部署后填 base 地址） */
+  banApi: {
+    enabled: true,
+    /** 部署 services/ban-api 后填 base，如 https://ban.fuzstar.net */
+    base: '',
+  },
+
   /** 页脚 */
   footer: {
     disclaimer: '本站为社区服务器官网，与 Mojang Studios 及 Microsoft 无官方关联。',

@@ -61,5 +61,16 @@ useSeoMeta({
       variant="subtle"
       :description="ruleNotice"
     />
+
+    <NuxtLink
+      to="/bans"
+      class="mt-6 flex items-center justify-between rounded-xl border border-default p-5 transition hover:bg-elevated"
+    >
+      <span class="text-sm">
+        <span class="font-medium">处罚全程公示</span>
+        <span class="text-muted">—— 处罚数据库直连，无黑箱操作</span>
+      </span>
+      <UIcon name="i-lucide-arrow-right" class="size-4 text-primary" />
+    </NuxtLink>
   </UContainer>
 </template>
