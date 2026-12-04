@@ -47,8 +47,8 @@ export const site = {
 
   /** 爱发电 */
   afdian: {
-    enabled: false,
-    url: '',
+    enabled: true,
+    url: 'https://ifdian.net/a/nocturnemax',
     /** 档位与赞助名单见 app/data/sponsor.ts */
   },
 
