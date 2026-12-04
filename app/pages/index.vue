@@ -1,0 +1,137 @@
+<script setup lang="ts">
+import { servers } from '~/data/servers'
+import { site } from '~/data/site.config'
+
+useSeoMeta({
+  title: `${site.name} — ${site.slogan}`,
+})
+
+const primary = servers.find(s => s.id === 'survival')!
+
+const accentClass: Record<'amber' | 'sky' | 'rose', string> = {
+  amber: 'bg-amber-400',
+  sky: 'bg-sky-400',
+  rose: 'bg-rose-400',
+}
+</script>
+
+<template>
+  <div>
+    <!-- Hero：星港夜空 -->
+    <UContainer class="pt-6 pb-4 md:pt-10">
+      <div class="night-sky relative overflow-hidden rounded-3xl">
+        <div class="relative grid items-start gap-10 p-8 md:grid-cols-[1.4fr_1fr] md:p-12">
+          <div>
+            <p class="mb-4 mt-0 text-sm text-amber-200/80">{{ site.eyebrow }}</p>
+            <h1 class="m-0 font-serif text-4xl leading-snug font-medium text-amber-50 md:text-5xl">
+              {{ site.slogan }}
+            </h1>
+            <p class="mt-5 mb-0 max-w-xl text-base leading-relaxed text-amber-50/65">
+              {{ site.intro }}
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <CopyButton :value="primary.address" label="复制服务器地址" />
+              <UButton
+                :to="site.qq.joinUrl"
+                external
+                target="_blank"
+                label="加入 QQ 群"
+                color="primary"
+                variant="ghost"
+                trailing-icon="i-lucide-external-link"
+              />
+            </div>
+          </div>
+
+          <ServerStatusPanel class="shadow-xl shadow-black/20" />
+        </div>
+      </div>
+    </UContainer>
+
+    <!-- 三个世界 -->
+    <UContainer id="servers" class="scroll-mt-24 py-10">
+      <SectionTitle title="三个世界，三种脾气" />
+
+      <div class="grid gap-4 lg:grid-cols-3">
+        <div
+          v-for="server in servers"
+          :key="server.id"
+          class="lift flex flex-col rounded-2xl border border-default bg-elevated"
+        >
+          <div class="h-1 rounded-t-2xl" :class="accentClass[server.tone]" />
+          <div class="flex flex-1 flex-col p-6">
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <ServerBadge :tone="server.tone" :label="server.badge" />
+              <span class="text-xs text-muted">{{ server.nickname }}</span>
+            </div>
+
+            <h3 class="m-0 text-lg font-medium">{{ server.name }}</h3>
+            <p class="mt-1 mb-3 font-serif text-sm text-primary">{{ server.tagline }}</p>
+            <p class="m-0 text-sm leading-relaxed text-muted">{{ server.description }}</p>
+
+            <ul class="m-0 mt-4 list-none p-0 text-sm">
+              <li
+                v-for="feature in server.features"
+                :key="feature"
+                class="mb-1.5 flex items-start gap-2 text-muted"
+              >
+                <span class="mt-2 size-1 shrink-0 rounded-full bg-primary" />
+                <span>{{ feature }}</span>
+              </li>
+            </ul>
+
+            <div class="mt-4 flex-1" />
+
+            <div class="border-t border-default pt-4">
+              <p class="m-0 font-mono text-xs text-muted">{{ server.address }}</p>
+              <p v-if="server.bedrockPort" class="m-0 mt-1 font-mono text-xs text-muted">
+                基岩版同地址 · 端口 {{ server.bedrockPort }}
+              </p>
+              <div class="mt-3 flex items-center gap-2">
+                <CopyButton :value="server.address" size="sm" />
+                <UButton
+                  to="/join"
+                  label="加入说明"
+                  color="neutral"
+                  variant="ghost"
+                  size="sm"
+                  trailing-icon="i-lucide-arrow-right"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </UContainer>
+
+    <!-- 加入引导 -->
+    <UContainer class="pb-14">
+      <div class="night-sky relative overflow-hidden rounded-3xl">
+        <div class="relative flex flex-wrap items-start justify-between gap-6 p-8 md:p-10">
+          <div class="max-w-xl">
+            <h2 class="m-0 text-xl font-medium text-amber-50">加入只要两步</h2>
+            <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:gap-8">
+              <p class="m-0 flex items-start gap-3 text-sm leading-relaxed text-amber-50/65">
+                <UBadge color="primary" variant="solid" class="mt-0.5">1</UBadge>
+                无白名单，选好想玩的服，直接填地址进去
+              </p>
+              <p class="m-0 flex items-start gap-3 text-sm leading-relaxed text-amber-50/65">
+                <UBadge color="primary" variant="solid" class="mt-0.5">2</UBadge>
+                建议顺手加个 QQ 群，公告和活动都在那里
+              </p>
+            </div>
+          </div>
+          <UButton
+            to="/join"
+            label="查看完整加入说明"
+            color="primary"
+            variant="solid"
+            size="lg"
+            trailing-icon="i-lucide-arrow-right"
+          />
+        </div>
+      </div>
+    </UContainer>
+  </div>
+</template>

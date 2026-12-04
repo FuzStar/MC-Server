@@ -1,0 +1,92 @@
+/**
+ * 三个子服的内容数据。
+ * 介绍文案、特性清单、版本信息全部在此维护，页面组件只负责渲染。
+ */
+
+export interface ServerEntry {
+  id: string
+  name: string
+  nickname: string
+  /** 版本徽章文字 */
+  badge: string
+  /** 徽章与装饰条色调 */
+  tone: 'amber' | 'sky' | 'rose'
+  /** Java 版连接地址 */
+  address: string
+  /** 基岩版端口（仅生存服提供） */
+  bedrockPort?: number
+  version: string
+  /** 一句话定位 */
+  tagline: string
+  /** 详细介绍 */
+  description: string
+  /** 特性清单 */
+  features: string[]
+  /** 适合谁玩 */
+  fits: string
+}
+
+export const servers: ServerEntry[] = [
+  {
+    id: 'survival',
+    name: '生存服 · 暖绒大陆',
+    nickname: '主线世界',
+    badge: 'Purpur 26.3',
+    tone: 'amber',
+    address: 'play.fuzstar.net',
+    bedrockPort: 40026,
+    version: 'Java 多版本兼容 · 基岩版同地址直连',
+    tagline: '慢下来，过日子。',
+    description:
+      '星港的主线世界，也是大多数人落脚的地方。圈一块地盖个窝，开一家小店，或者单纯种田钓鱼看日落——这个服只要求一件事：别动别人的东西。',
+    features: [
+      '领地圈地系统，建筑有完整的操作记录与回溯保护',
+      '玩家商店自由开店，经济由社区自己运转',
+      '技能、职业、宠物三线成长，怎么玩都能变强',
+      '深度附魔与重铸，装备养成有得磨',
+      '跨世界回家、每日签到奖励，日子过得有奔头',
+      '网页在线地图，上班摸鱼也能看看自己的家',
+    ],
+    fits: '想安家过日子、玩经济、做建筑的玩家。',
+  },
+  {
+    id: 'ssc',
+    name: '幻形者诅咒',
+    nickname: '冒险整合服',
+    badge: 'Fabric 1.20.1',
+    tone: 'sky',
+    address: 'ssc.fuzstar.net',
+    version: '需要 Fabric 1.20.1 客户端',
+    tagline: '诅咒落在身上，故事由此开始。',
+    description:
+      '以幻形者诅咒（Shape Shifter Curse）为核心的冒险整合服：你会被诅咒选中，在幻形与本能之间求生，而这个世界远比你想象的大。',
+    features: [
+      '幻形诅咒玩法为核心，变身即故事',
+      'Terralith 重塑地形，几乎没有重复的风景',
+      '任务线 + 魔法战斗，冒险有章法',
+      'Create 机械、Ad Astra 太空、Aether 天堂三大延伸',
+      '多人协作与探索并重，建议结伴开荒',
+    ],
+    fits: '喜欢探索、任务和变身设定的冒险玩家。',
+  },
+  {
+    id: 'changed',
+    name: '兽化实验室',
+    nickname: '主题剧情服',
+    badge: 'Forge 1.20.1',
+    tone: 'rose',
+    address: 'changed.fuzstar.net',
+    version: '需要 Forge 1.20.1 客户端',
+    tagline: '别被抓到。抓到就是它们的一员。',
+    description:
+      '基于 Changed 及其全套社区扩展搭建的主题世界，搭配任务系统讲述实验室里的故事——每一次接触，都可能是你兽化的开始。',
+    features: [
+      'Changed 本体 + 全套社区扩展模组',
+      '任务系统引导剧情与玩法，上手不迷路',
+      "Alex's Mobs 大量新生物，四季轮转的活世界",
+      '系列遗迹结构，地下探索不打瞌睡',
+      '变身后形态各异，接触源需要自己摸索',
+    ],
+    fits: '熟悉 Changed 设定、想体验变身玩法的玩家。',
+  },
+]
