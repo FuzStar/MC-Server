@@ -3,6 +3,7 @@ node_modules
 .output
 dist
 .env
+public/afdian-sponsors.json
 .DS_Store
 *.log
 .wrangler

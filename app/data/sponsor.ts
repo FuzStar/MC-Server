@@ -1,11 +1,12 @@
 /**
  * 赞助页数据。
  *
- * 档位与名单请在此维护。后续接入爱发电开放 API 时：
- *  1. 在 .env 配置 AFDIAN_USER_ID / AFDIAN_TOKEN（token 绝不写入仓库）
- *  2. 在 nitro prerender 阶段调用 https://afdian.com/api/open/query-orders
- *     拉取最新赞助名单写入本页（SSG 构建时固化，无密钥泄露风险）
- *  3. 将 site.config.ts 中 afdian.enabled 设为 true 并填入主页地址
+ * 爱发电对接已完成（构建时拉取，scripts/fetch-afdian.mjs）：
+ *  1. 在 .env 配置 AFDIAN_USER_ID / AFDIAN_TOKEN（开发者后台 https://afdian.com/dashboard/dev）
+ *  2. npm run generate 时自动调用 query-sponsor 拉取全部赞助者写入
+ *     public/afdian-sponsors.json，页面构建时固化（SSG，无密钥泄露风险）
+ *  3. 在 site.config.ts 中填入 afdian.url 并把 enabled 设为 true
+ *  未配置密钥时页面回退为下面的手动名单，两种方式可以并存。
  */
 
 export const sponsorIntro = {

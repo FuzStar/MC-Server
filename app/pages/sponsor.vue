@@ -6,6 +6,31 @@ import {
   sponsorTiers,
   sponsors,
 } from '~/data/sponsor'
+import type { Sponsor } from '~/data/sponsor'
+
+interface ApiSponsor {
+  name: string
+  avatar?: string
+  amount: string
+  plan?: string
+}
+
+/** 构建时由 scripts/fetch-afdian.mjs 生成的静态名单（爱发电） */
+const { data: apiData } = await useAsyncData<{
+  enabled: boolean
+  list: ApiSponsor[]
+}>('afdian-sponsors', () => $fetch('/afdian-sponsors.json'), {
+  default: () => ({ enabled: false, list: [] }),
+})
+
+/** 爱发电名单优先，手动名单按名字去重后补充在后 */
+const mergedSponsors = computed<(Sponsor | ApiSponsor)[]>(() => {
+  const apiList = apiData.value?.list ?? []
+  const seen = new Set(apiList.map((s) => s.name))
+  return [...apiList, ...sponsors.filter((s) => !seen.has(s.name))]
+})
+
+const hasApiData = computed(() => apiData.value?.enabled === true)
 
 useSeoMeta({
   title: '赞助支持 — 暖绒星港',
@@ -80,20 +105,49 @@ useSeoMeta({
       <div class="mb-6 flex items-baseline gap-4">
         <h2 class="m-0 text-xl font-medium">感谢名单</h2>
         <span class="h-px flex-1 bg-border" />
+        <span v-if="mergedSponsors.length" class="text-sm text-muted">
+          共 {{ mergedSponsors.length }} 位
+        </span>
       </div>
 
-      <div v-if="sponsors.length" class="flex flex-wrap gap-2">
-        <UBadge
-          v-for="sponsor in sponsors"
+      <div v-if="mergedSponsors.length" class="flex flex-wrap gap-2.5">
+        <div
+          v-for="sponsor in mergedSponsors"
           :key="sponsor.name"
-          color="neutral"
-          variant="outline"
-          size="lg"
+          class="flex items-center gap-2.5 rounded-full border border-default bg-elevated py-1.5 pl-1.5 pr-4"
         >
-          {{ sponsor.name }}<span v-if="sponsor.note" class="text-muted">&nbsp;· {{ sponsor.note }}</span>
-        </UBadge>
+          <img
+            v-if="'avatar' in sponsor && sponsor.avatar"
+            :src="sponsor.avatar"
+            :alt="sponsor.name"
+            class="size-8 shrink-0 rounded-full object-cover"
+            loading="lazy"
+          >
+          <span
+            v-else
+            class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm text-primary"
+          >
+            {{ sponsor.name.slice(0, 1) }}
+          </span>
+          <span class="text-sm font-medium">{{ sponsor.name }}</span>
+          <span
+            v-if="'amount' in sponsor && sponsor.amount"
+            class="font-mono text-xs text-primary"
+          >
+            ¥{{ sponsor.amount }}
+          </span>
+          <span
+            v-if="sponsor.note || ('plan' in sponsor && sponsor.plan)"
+            class="text-xs text-muted"
+          >
+            · {{ sponsor.note || ('plan' in sponsor ? sponsor.plan : '') }}
+          </span>
+        </div>
       </div>
       <p v-else class="m-0 text-sm text-muted">{{ sponsorEmptyText }}</p>
+      <p v-if="hasApiData" class="mt-3 mb-0 text-xs text-muted">
+        名单来自爱发电，按累计赞助金额排序 · 不想展示名字？爱发电设置里可以隐藏赞助记录
+      </p>
     </section>
   </UContainer>
 </template>
