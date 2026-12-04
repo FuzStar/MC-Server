@@ -7,6 +7,8 @@ import {
   sponsors,
 } from '~/data/sponsor'
 import type { Sponsor } from '~/data/sponsor'
+// 构建时由 scripts/fetch-afdian.mjs 生成的爱发电名单，静态打包进页面
+import afdianData from '../../public/afdian-sponsors.json'
 
 interface ApiSponsor {
   name: string
@@ -15,22 +17,16 @@ interface ApiSponsor {
   plan?: string
 }
 
-/** 构建时由 scripts/fetch-afdian.mjs 生成的静态名单（爱发电） */
-const { data: apiData } = await useAsyncData<{
-  enabled: boolean
-  list: ApiSponsor[]
-}>('afdian-sponsors', () => $fetch('/afdian-sponsors.json'), {
-  default: () => ({ enabled: false, list: [] }),
-})
+const apiList = ((afdianData as { list?: ApiSponsor[] }).list ?? []).filter(
+  (s) => !!s.name,
+)
+const hasApiData = (afdianData as { enabled?: boolean }).enabled === true
 
 /** 爱发电名单优先，手动名单按名字去重后补充在后 */
 const mergedSponsors = computed<(Sponsor | ApiSponsor)[]>(() => {
-  const apiList = apiData.value?.list ?? []
   const seen = new Set(apiList.map((s) => s.name))
   return [...apiList, ...sponsors.filter((s) => !seen.has(s.name))]
 })
-
-const hasApiData = computed(() => apiData.value?.enabled === true)
 
 useSeoMeta({
   title: '赞助支持 — 暖绒星港',

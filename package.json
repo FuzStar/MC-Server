@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nuxt dev",
+    "dev": "node scripts/fetch-afdian.mjs && nuxt dev",
     "build": "nuxt build",
     "generate": "node scripts/fetch-afdian.mjs && nuxt generate",
     "preview": "nuxt preview",

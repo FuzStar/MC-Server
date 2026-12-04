@@ -44,10 +44,13 @@ async function fetchAllSponsors() {
   for (let page = 1; page <= 50; page++) {
     const params = JSON.stringify({ page })
     const ts = Math.floor(Date.now() / 1000)
-    const res = await $fetch('https://afdian.com/api/open/query-sponsor', {
-      method: 'POST',
-      body: { user_id: userId, params, ts, sign: sign(params, ts) },
-    })
+    const res = await (
+      await fetch('https://afdian.com/api/open/query-sponsor', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ user_id: userId, params, ts, sign: sign(params, ts) }),
+      })
+    ).json()
     if (res.ec !== 200) throw new Error(`afdian ec=${res.ec} em=${res.em}`)
     for (const item of res.data?.list ?? []) {
       if (!item.user?.name) continue
