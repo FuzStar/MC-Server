@@ -79,6 +79,11 @@ try {
   payload = { enabled: true, fetched_at: new Date().toISOString(), list }
   console.log(`[afdian] 拉取成功：${list.length} 位赞助者`)
 } catch (err) {
+  // 已有名单快照（仓库内提交）时保留不动，避免 CI 无凭据时覆盖为空
+  if (existsSync(outPath)) {
+    console.warn(`[afdian] 跳过名单拉取（${err.message}），沿用已有名单快照`)
+    process.exit(0)
+  }
   payload = { enabled: false, fetched_at: new Date().toISOString(), list: [] }
   console.warn(`[afdian] 跳过名单拉取（${err.message}），页面回退为手动名单`)
 }

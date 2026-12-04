@@ -29,7 +29,7 @@ export const site = {
   },
 
   /** BlueMap 在线地图（生存服已装 BlueMap，填公开访问地址后导航栏会出现入口） */
-  blueMapUrl: '',
+  blueMapUrl: 'https://maps.0xnm.cn/',
 
   /** 实时服务器状态：FurAPI-mc（sp.fuzstar.net），SSG 构建后由浏览器端拉取，无需密钥 */
   status: {

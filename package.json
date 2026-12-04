@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "node scripts/fetch-afdian.mjs && nuxt dev",
     "build": "nuxt build",
+    "prebuild": "node scripts/fetch-afdian.mjs",
     "generate": "node scripts/fetch-afdian.mjs && nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
