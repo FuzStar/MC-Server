@@ -56,7 +56,7 @@ export const site = {
   banApi: {
     enabled: true,
     /** 部署 services/ban-api 后填 base，如 https://ban.fuzstar.net */
-    base: '',
+    base: 'https://banapi.fuzstar.net',
   },
 
   /** 页脚 */
