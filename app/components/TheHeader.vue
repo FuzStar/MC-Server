@@ -8,6 +8,8 @@ const nav = [
   { label: '封禁公示', to: '/bans' },
   { label: '赞助', to: '/sponsor' },
 ]
+
+const mobileOpen = ref(false)
 </script>
 
 <template>
@@ -55,16 +57,8 @@ const nav = [
         />
       </nav>
 
-      <nav class="flex items-center gap-1 sm:hidden">
-        <UButton
-          v-for="item in nav"
-          :key="item.to"
-          :to="item.to"
-          :label="item.label"
-          color="neutral"
-          variant="ghost"
-          size="sm"
-        />
+      <!-- 移动端：QQ 群主 CTA 常驻 + 汉堡菜单收纳其余导航 -->
+      <div class="flex items-center gap-1.5 sm:hidden">
         <UButton
           :to="site.qq.joinUrl"
           external
@@ -73,9 +67,66 @@ const nav = [
           color="primary"
           variant="subtle"
           size="sm"
-          class="ml-1"
         />
-      </nav>
+        <UButton
+          icon="i-lucide-menu"
+          color="neutral"
+          variant="ghost"
+          size="sm"
+          aria-label="打开菜单"
+          @click="mobileOpen = true"
+        />
+      </div>
     </UContainer>
+
+    <USlideover
+      v-model:open="mobileOpen"
+      side="right"
+      title="导航"
+      :ui="{ content: 'max-w-[280px]' }"
+    >
+      <template #body>
+        <nav class="flex flex-col gap-1">
+          <UButton
+            v-for="item in nav"
+            :key="item.to"
+            :to="item.to"
+            :label="item.label"
+            color="neutral"
+            variant="ghost"
+            size="lg"
+            block
+            class="justify-start"
+            @click="mobileOpen = false"
+          />
+          <UButton
+            v-if="site.blueMapUrl"
+            :to="site.blueMapUrl"
+            external
+            target="_blank"
+            label="在线地图"
+            icon="i-lucide-map"
+            color="neutral"
+            variant="ghost"
+            size="lg"
+            block
+            class="justify-start"
+            @click="mobileOpen = false"
+          />
+          <USeparator class="my-2" />
+          <UButton
+            :to="site.qq.joinUrl"
+            external
+            target="_blank"
+            label="加入 QQ 群"
+            color="primary"
+            variant="subtle"
+            trailing-icon="i-lucide-external-link"
+            block
+            @click="mobileOpen = false"
+          />
+        </nav>
+      </template>
+    </USlideover>
   </header>
 </template>

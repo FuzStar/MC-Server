@@ -20,10 +20,10 @@ const accentClass: Record<'amber' | 'sky' | 'rose', string> = {
     <!-- Hero：星港夜空 -->
     <UContainer class="pt-6 pb-4 md:pt-10">
       <div class="night-sky relative overflow-hidden rounded-3xl">
-        <div class="relative grid items-start gap-10 p-8 md:grid-cols-[1.4fr_1fr] md:p-12">
+        <div class="relative grid items-start gap-8 p-5 sm:p-8 md:grid-cols-[1.4fr_1fr] md:p-12">
           <div>
             <p class="mb-4 mt-0 text-sm text-amber-200/80">{{ site.eyebrow }}</p>
-            <h1 class="m-0 font-serif text-4xl leading-snug font-medium text-amber-50 md:text-5xl">
+            <h1 class="m-0 font-serif text-3xl leading-snug font-medium text-amber-50 sm:text-4xl md:text-5xl">
               {{ site.slogan }}
             </h1>
             <p class="mt-5 mb-0 max-w-xl text-base leading-relaxed text-amber-50/65">
@@ -108,7 +108,7 @@ const accentClass: Record<'amber' | 'sky' | 'rose', string> = {
     <!-- 加入引导 -->
     <UContainer class="pb-14">
       <div class="night-sky relative overflow-hidden rounded-3xl">
-        <div class="relative flex flex-wrap items-start justify-between gap-6 p-8 md:p-10">
+        <div class="relative flex flex-wrap items-start justify-between gap-6 p-6 sm:p-8 md:p-10">
           <div class="max-w-xl">
             <h2 class="m-0 text-xl font-medium text-amber-50">加入只要两步</h2>
             <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:gap-8">
