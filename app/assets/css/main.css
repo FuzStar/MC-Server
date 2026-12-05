@@ -47,7 +47,7 @@ html.dark {
 
 /* 卡片悬停浮起 */
 .lift {
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
 }
 .lift:hover {
   transform: translateY(-3px);
@@ -55,6 +55,138 @@ html.dark {
 }
 html.dark .lift:hover {
   box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- 全局细节 ---------- */
+html {
+  scroll-behavior: smooth;
+}
+::selection {
+  background: rgba(245, 158, 11, 0.3);
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8c9a6;
+  border: 3px solid transparent;
+  border-radius: 9999px;
+  background-clip: content-box;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #3a3226;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* ---------- 夜空动效装饰 ---------- */
+
+/* 闪烁星层：两批星点错相呼吸，叠在静态星点上 */
+.star-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.8px 1.8px at 9% 38%, rgba(255, 241, 209, 0.85) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 27% 14%, rgba(255, 241, 209, 0.7) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 41% 55%, rgba(255, 241, 209, 0.8) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 58% 24%, rgba(255, 241, 209, 0.65) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 69% 66%, rgba(255, 241, 209, 0.75) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 82% 18%, rgba(255, 241, 209, 0.7) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 91% 48%, rgba(255, 241, 209, 0.8) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 16% 76%, rgba(255, 241, 209, 0.6) 50%, transparent 51%);
+  animation: twinkle 4.5s ease-in-out infinite alternate;
+}
+.star-layer--b {
+  background-image:
+    radial-gradient(1.6px 1.6px at 14% 20%, rgba(199, 210, 254, 0.8) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 33% 44%, rgba(255, 241, 209, 0.7) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 49% 10%, rgba(199, 210, 254, 0.75) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 63% 40%, rgba(255, 241, 209, 0.65) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 78% 58%, rgba(199, 210, 254, 0.8) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 88% 30%, rgba(255, 241, 209, 0.7) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 24% 62%, rgba(199, 210, 254, 0.7) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 52% 80%, rgba(255, 241, 209, 0.6) 50%, transparent 51%);
+  animation-duration: 7s;
+  animation-delay: 1.8s;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* 流星：每 11 秒划过一次 */
+.shooting-star {
+  position: absolute;
+  top: 13%;
+  left: 6%;
+  width: 140px;
+  height: 1.5px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 241, 209, 0) 0%,
+    rgba(255, 241, 209, 0.9) 55%,
+    rgba(255, 241, 209, 0) 100%
+  );
+  opacity: 0;
+  animation: shoot 11s ease-in 3s infinite;
+}
+@keyframes shoot {
+  0% {
+    transform: translateX(-60px) rotate(16deg);
+    opacity: 0;
+  }
+  3% {
+    opacity: 0.85;
+  }
+  9% {
+    transform: translateX(380px) rotate(16deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(380px) rotate(16deg);
+    opacity: 0;
+  }
+}
+
+/* 灯塔灯室呼吸 */
+.lantern {
+  animation: lantern 3.5s ease-in-out infinite;
+}
+.lantern-glow {
+  animation: lantern 3.5s ease-in-out infinite;
+}
+@keyframes lantern {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 尊重减弱动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  .star-layer,
+  .shooting-star,
+  .lantern,
+  .lantern-glow {
+    animation: none;
+  }
+  .star-layer {
+    opacity: 0.5;
+  }
 }
 
 /* Markdown 文档排版（ContentRenderer 输出） */
@@ -166,4 +298,15 @@ html.dark .lift:hover {
   margin: 2rem 0;
   border: none;
   border-top: 1px solid var(--ui-border);
+}
+
+/* 动态详情：正文首字下沉 */
+.prose-news p:first-of-type::first-letter {
+  float: left;
+  margin: 0.1em 0.35em 0 0;
+  font-family: var(--font-serif);
+  font-size: 2.7em;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ui-primary);
 }

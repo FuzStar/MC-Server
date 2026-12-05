@@ -45,7 +45,7 @@ const tagTone: Record<string, 'primary' | 'secondary' | 'warning' | 'neutral'> =
       <article
         v-for="item in news"
         :key="item.path"
-        class="group relative border-l-2 border-default py-6 pl-8 transition-colors first:pt-0 hover:border-primary"
+        class="group relative -mx-3 rounded-2xl border-l-2 border-default py-6 pl-8 pr-3 transition-colors first:pt-0 hover:border-primary hover:bg-elevated/60"
       >
         <!-- 时间线节点 -->
         <span
@@ -64,6 +64,10 @@ const tagTone: Record<string, 'primary' | 'secondary' | 'warning' | 'neutral'> =
           <p v-if="item.description" class="mb-0 text-sm leading-relaxed text-muted">
             {{ item.description }}
           </p>
+          <span class="mt-3 inline-flex items-center gap-1 text-xs text-primary opacity-0 transition-opacity group-hover:opacity-100">
+            阅读全文
+            <UIcon name="i-lucide-arrow-right" class="size-3.5 transition-transform group-hover:translate-x-0.5" />
+          </span>
         </NuxtLink>
       </article>
     </div>

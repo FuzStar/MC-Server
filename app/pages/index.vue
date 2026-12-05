@@ -30,7 +30,24 @@ const accentClass: Record<'amber' | 'sky' | 'rose', string> = {
     <!-- Hero：星港夜空 -->
     <UContainer class="pt-6 pb-4 md:pt-10">
       <div class="night-sky relative overflow-hidden rounded-3xl">
-        <div class="relative grid items-start gap-8 p-5 sm:p-8 md:grid-cols-[1.4fr_1fr] md:p-12">
+        <!-- 装饰层：闪烁星星 / 流星 / 灯塔 -->
+        <span class="star-layer" aria-hidden="true" />
+        <span class="star-layer star-layer--b" aria-hidden="true" />
+        <span class="shooting-star" aria-hidden="true" />
+        <svg
+          class="absolute bottom-0 left-7 z-0 hidden h-32 md:block"
+          viewBox="0 0 60 110"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="30" cy="22" r="11" fill="#F59E0B" opacity="0.5" class="lantern-glow" />
+          <polygon points="30,2 38,16 22,16" fill="#0d1220" />
+          <rect x="24" y="16" width="12" height="10" rx="1.5" fill="#0d1220" />
+          <rect x="26.5" y="18.5" width="7" height="5" rx="0.5" fill="#FCD34D" class="lantern" />
+          <polygon points="21.5,26 38.5,26 47,110 13,110" fill="#0d1220" />
+          <polygon points="19.8,50 40.2,50 42.4,64 17.6,64" fill="#161d31" />
+        </svg>
+        <div class="relative z-10 grid items-start gap-8 p-5 sm:p-8 md:grid-cols-[1.4fr_1fr] md:p-12">
           <div>
             <p class="mb-4 mt-0 text-sm text-amber-200/80">{{ site.eyebrow }}</p>
             <h1 class="m-0 font-serif text-3xl leading-snug font-medium text-amber-50 sm:text-4xl md:text-5xl">

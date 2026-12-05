@@ -67,7 +67,7 @@ useSeoMeta({
       {{ post.description }}
     </p>
 
-    <div class="mt-8">
+    <div class="prose-news prose-doc mt-8">
       <ContentRenderer :value="post" />
     </div>
 
