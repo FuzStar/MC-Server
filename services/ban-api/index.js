@@ -3,7 +3,7 @@ import express from 'express'
 import mariadb from 'mariadb'
 
 const PORT = Number(process.env.PORT || 3300)
-const CACHE_TTL = (Number(process.env.CACHE_TTL) || 60) * 1000
+const CACHE_TTL = (Number(process.env.CACHE_TTL) || 15) * 1000
 const RATE_LIMIT = Number(process.env.RATE_LIMIT) || 60
 
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || '')
@@ -34,6 +34,7 @@ app.use((req, res, next) => {
     res.setHeader('Vary', 'Origin')
   }
   res.setHeader('Access-Control-Allow-Methods', 'GET')
+  res.setHeader('Cache-Control', 'no-store')
   next()
 })
 
@@ -74,8 +75,10 @@ function clean(str, max = 200) {
 }
 
 /** 每条记录里的公开字段（绝不带出 ip、silent、执行细节） */
-function publicBan(row) {
+function publicBan(row, now = Date.now()) {
   const permanent = Number(row.until) === 0
+  /** LiteBans 只有手动解封才把 active 置 0，临时封禁到期后 active 仍为 1，需按时间动态判定 */
+  const expiredTemp = !permanent && Number(row.until) <= now
   return {
     uuid: row.uuid,
     name: row.name || null,
@@ -85,7 +88,8 @@ function publicBan(row) {
     banned_by: clean(row.banned_by_name) || null,
     time: Number(row.time),
     until: permanent ? null : Number(row.until),
-    active: Number(row.active) === 1,
+    active: Number(row.active) === 1 && !expiredTemp,
+    expired: expiredTemp,
     removed_by: row.removed_by_name ? clean(row.removed_by_name) : null,
     server: clean(row.server_scope) || null,
   }
@@ -107,16 +111,18 @@ async function query(sql, params) {
 app.get('/api/bans/stats', async (_req, res) => {
   try {
     const data = await cached('stats', async () => {
+      const now = Date.now()
       const [r1, r2, r3, r4, r5] = await Promise.all([
-        query(`SELECT COUNT(*) n FROM litebans_bans WHERE active = 1`),
-        query(`SELECT COUNT(*) n FROM litebans_bans WHERE active = 0`),
-        query(`SELECT COUNT(*) n FROM litebans_mutes WHERE active = 1`).catch(() => [{ n: 0 }]),
-        query(`SELECT COUNT(*) n FROM litebans_warnings WHERE active = 1`).catch(() => [{ n: 0 }]),
+        query(`SELECT COUNT(*) n FROM litebans_bans WHERE active = 1 AND (until = 0 OR until > ?)`, [now]),
+        query(`SELECT COUNT(*) n FROM litebans_bans`),
+        query(`SELECT COUNT(*) n FROM litebans_mutes WHERE active = 1 AND (until = 0 OR until > ?)`, [now]).catch(() => [{ n: 0 }]),
+        query(`SELECT COUNT(*) n FROM litebans_warnings WHERE active = 1 AND (until = 0 OR until > ?)`, [now]).catch(() => [{ n: 0 }]),
         query(`SELECT COUNT(*) n FROM litebans_kicks`).catch(() => [{ n: 0 }]),
       ])
       return {
         active_bans: Number(r1[0]?.n ?? 0),
-        lifted_bans: Number(r2[0]?.n ?? 0),
+        /** 已解除 = 总数 - 真实生效中（含到期未清理的临时封禁） */
+        lifted_bans: Number(r2[0]?.n ?? 0) - Number(r1[0]?.n ?? 0),
         active_mutes: Number(r3[0]?.n ?? 0),
         active_warnings: Number(r4[0]?.n ?? 0),
         kicks: Number(r5[0]?.n ?? 0),
@@ -140,8 +146,11 @@ app.get('/api/bans', async (req, res) => {
       : 'active'
 
     const data = await cached(`bans:${page}:${limit}:${status}`, async () => {
-      const where = status === 'active' ? 'WHERE b.active = 1'
-        : status === 'lifted' ? 'WHERE b.active = 0'
+      const now = Date.now()
+      const where = status === 'active'
+        ? 'WHERE b.active = 1 AND (b.until = 0 OR b.until > ?)'
+        : status === 'lifted'
+          ? 'WHERE b.active = 0 OR (b.active = 1 AND b.until > 0 AND b.until <= ?)'
           : ''
       const rows = await query(
         `SELECT b.uuid, b.reason, b.banned_by_name, b.removed_by_name, b.time, b.until, b.active, b.server_scope,
@@ -149,17 +158,18 @@ app.get('/api/bans', async (req, res) => {
          FROM litebans_bans b ${where}
          ORDER BY b.time DESC
          LIMIT ? OFFSET ?`,
-        [limit, (page - 1) * limit],
+        status === 'all' ? [limit, (page - 1) * limit] : [now, limit, (page - 1) * limit],
       )
       const totalRows = await query(
         `SELECT COUNT(*) n FROM litebans_bans b ${where}`,
+        status === 'all' ? [] : [now],
       )
       const total = Number(totalRows[0]?.n ?? 0)
       return {
         page,
         limit,
         total,
-        bans: rows.map(publicBan),
+        bans: rows.map(r => publicBan(r)),
       }
     })
     res.json(data)
@@ -194,7 +204,7 @@ app.get('/api/bans/check/:name', async (req, res) => {
          LIMIT 20`,
         [name, hit.uuid],
       )
-      return { name, found: true, bans: rows.map(publicBan) }
+      return { name, found: true, bans: rows.map(r => publicBan(r)) }
     })
     res.json(data)
   }

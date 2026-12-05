@@ -15,6 +15,7 @@ interface BanRecord {
   time: number
   until: number | null
   active: boolean
+  expired?: boolean
   removed_by: string | null
   server: string | null
 }
@@ -36,36 +37,57 @@ const listState = ref<'loading' | 'ok' | 'error'>('loading')
 const listPage = ref(1)
 const listTotal = ref(0)
 
-async function loadList(page = 1) {
-  listState.value = 'loading'
+/** 最近一次成功拉取的时间，用于展示「最后更新」 */
+const lastUpdated = ref<Date | null>(null)
+
+/** 30 秒自动刷新 */
+const REFRESH_MS = 30_000
+let refreshTimer: ReturnType<typeof setInterval> | null = null
+
+async function loadList(page = 1, silent = false) {
+  if (!silent)
+    listState.value = 'loading'
   try {
-    const res = await fetch(`${api.value}/api/bans?page=${page}&limit=10`)
+    const res = await fetch(`${api.value}/api/bans?page=${page}&limit=10`, { cache: 'no-store' })
     const data = await res.json()
     bans.value = data.bans ?? []
     listTotal.value = data.total ?? 0
     listPage.value = data.page ?? page
     listState.value = 'ok'
+    lastUpdated.value = new Date()
   }
   catch {
-    listState.value = 'error'
+    if (!silent)
+      listState.value = 'error'
   }
 }
 
 async function loadStats() {
   try {
-    const res = await fetch(`${api.value}/api/bans/stats`)
+    const res = await fetch(`${api.value}/api/bans/stats`, { cache: 'no-store' })
     stats.value = await res.json()
+    lastUpdated.value = new Date()
   }
   catch {
     stats.value = null
   }
 }
 
+function refresh(silent = true) {
+  loadStats()
+  loadList(listPage.value, silent)
+}
+
 onMounted(() => {
   if (!ready.value)
     return
-  loadStats()
-  loadList()
+  refresh(false)
+  refreshTimer = setInterval(() => refresh(true), REFRESH_MS)
+})
+
+onUnmounted(() => {
+  if (refreshTimer)
+    clearInterval(refreshTimer)
 })
 
 // 玩家查询
@@ -81,7 +103,7 @@ async function checkPlayer() {
   checkState.value = 'loading'
   checkError.value = ''
   try {
-    const res = await fetch(`${api.value}/api/bans/check/${encodeURIComponent(name)}`)
+    const res = await fetch(`${api.value}/api/bans/check/${encodeURIComponent(name)}`, { cache: 'no-store' })
     if (!res.ok) {
       const data = await res.json().catch(() => ({}))
       throw new Error(data.error || '查询失败')
@@ -149,6 +171,26 @@ const typeLabel: Record<string, string> = {
       <section class="mt-12">
         <SectionTitle title="处罚记录" />
 
+        <div class="mb-4 flex items-center justify-between text-xs text-muted">
+          <span>
+            <template v-if="lastUpdated">
+              最后更新 {{ lastUpdated.toLocaleTimeString('zh-CN', { hour12: false }) }} · {{ REFRESH_MS / 1000 }} 秒自动刷新
+            </template>
+            <template v-else>
+              每 {{ REFRESH_MS / 1000 }} 秒自动刷新
+            </template>
+          </span>
+          <UButton
+            label="刷新"
+            icon="i-lucide-refresh-cw"
+            color="neutral"
+            variant="ghost"
+            size="xs"
+            :loading="listState === 'loading'"
+            @click="refresh(false)"
+          />
+        </div>
+
         <div v-if="listState === 'loading'" class="py-8 text-center text-sm text-muted">
           拉取中……
         </div>
@@ -166,7 +208,7 @@ const typeLabel: Record<string, string> = {
               <div class="flex items-center gap-2.5">
                 <span class="text-base font-medium">{{ ban.name || '未知玩家' }}</span>
                 <UBadge :color="ban.active ? 'error' : 'neutral'" variant="soft" size="sm">
-                  {{ ban.active ? (typeLabel[ban.type] ?? ban.type) : '已解除' }}
+                  {{ ban.active ? (typeLabel[ban.type] ?? ban.type) : ban.expired ? '已到期' : '已解除' }}
                 </UBadge>
                 <UBadge v-if="ban.duration !== '永久'" color="neutral" variant="outline" size="sm">
                   {{ ban.duration }}
@@ -257,7 +299,7 @@ const typeLabel: Record<string, string> = {
               :key="`${ban.uuid}-${ban.time}`"
               class="rounded-xl border border-default p-4 text-sm"
             >
-              <span class="font-medium">{{ ban.active ? '生效中' : '已解除' }}</span>
+              <span class="font-medium">{{ ban.active ? '生效中' : ban.expired ? '已到期' : '已解除' }}</span>
               <span class="text-muted"> · {{ typeLabel[ban.type] ?? ban.type }} · {{ formatTime(ban.time) }}</span>
               <p class="m-0 mt-1 text-muted">{{ ban.reason || '未填写原因' }}</p>
             </div>
