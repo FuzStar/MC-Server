@@ -12,7 +12,9 @@
     "deploy:cf": "npm run generate && npx wrangler deploy"
   },
   "dependencies": {
+    "@nuxt/content": "^3.17.0",
     "@nuxt/ui": "^4.13.1",
+    "better-sqlite3": "^13.2.0",
     "nuxt": "^4.7.1"
   },
   "devDependencies": {

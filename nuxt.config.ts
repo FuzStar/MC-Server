@@ -2,7 +2,7 @@ import { site } from './app/data/site.config'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-04',
-  modules: ['@nuxt/ui'],
+  modules: ['@nuxt/ui', '@nuxt/content'],
 
   devtools: { enabled: false },
 

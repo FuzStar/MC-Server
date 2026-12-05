@@ -3,6 +3,7 @@ import { site } from '~/data/site.config'
 
 const nav = [
   { label: '世界', to: '/#servers' },
+  { label: '文档', to: '/docs' },
   { label: '加入', to: '/join' },
   { label: '规则', to: '/rules' },
   { label: '封禁公示', to: '/bans' },
