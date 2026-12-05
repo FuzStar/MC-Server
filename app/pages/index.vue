@@ -30,6 +30,10 @@ const accentClass: Record<'amber' | 'sky' | 'rose', string> = {
     <!-- Hero：星港夜空 -->
     <UContainer class="pt-6 pb-4 md:pt-10">
       <div class="night-sky relative overflow-hidden rounded-3xl">
+        <!-- 三维星空（WebGL，仅客户端） -->
+        <ClientOnly>
+          <HeroSky />
+        </ClientOnly>
         <!-- 装饰层：闪烁星星 / 流星 / 灯塔 -->
         <span class="star-layer" aria-hidden="true" />
         <span class="star-layer star-layer--b" aria-hidden="true" />

@@ -15,7 +15,8 @@
     "@nuxt/content": "^3.17.0",
     "@nuxt/ui": "^4.13.1",
     "better-sqlite3": "^13.2.0",
-    "nuxt": "^4.7.1"
+    "nuxt": "^4.7.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@iconify-json/lucide": "^1.2.0",
