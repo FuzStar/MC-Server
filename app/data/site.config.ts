@@ -15,6 +15,8 @@ export const site = {
 
   /** SEO */
   seo: {
+    /** 正式站点地址（无尾斜杠），用于 OG 分享卡片的绝对链接 */
+    url: 'https://mc.fuzstar.net',
     description:
       '暖绒星港：面向国内兽圈的 Minecraft 社区服务器。生存服、幻形者诅咒、兽化实验室三个世界，Java / 基岩版互通，无白名单直接进入。',
     keywords:

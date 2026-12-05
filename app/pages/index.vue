@@ -6,6 +6,16 @@ useSeoMeta({
   title: `${site.name} — ${site.slogan}`,
 })
 
+/** 最新一条动态，用于首页公告条 */
+interface NewsItem {
+  path: string
+  title: string
+  date: string
+  tag: string
+}
+const { data: latestNews } = await useAsyncData('latest-news', () =>
+  queryCollection('news').order('date', 'DESC').limit(1).first() as Promise<NewsItem | null>)
+
 const primary = servers.find(s => s.id === 'survival')!
 
 const accentClass: Record<'amber' | 'sky' | 'rose', string> = {
@@ -47,6 +57,22 @@ const accentClass: Record<'amber' | 'sky' | 'rose', string> = {
           <ServerStatusPanel class="shadow-xl shadow-black/20" />
         </div>
       </div>
+    </UContainer>
+
+    <!-- 最新动态条 -->
+    <UContainer v-if="latestNews" class="pb-2">
+      <NuxtLink
+        :to="latestNews.path"
+        class="group flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 no-underline transition-colors hover:border-primary/50"
+      >
+        <UBadge color="primary" variant="soft" size="sm">{{ latestNews.tag }}</UBadge>
+        <span class="text-sm font-medium text-default">{{ latestNews.title }}</span>
+        <time class="font-mono text-xs text-muted">{{ latestNews.date }}</time>
+        <span class="ml-auto inline-flex items-center gap-1 text-xs text-primary">
+          查看动态
+          <UIcon name="i-lucide-arrow-right" class="size-3.5 transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </NuxtLink>
     </UContainer>
 
     <!-- 三个世界 -->
