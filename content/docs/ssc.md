@@ -2,7 +2,7 @@
 title: 幻形者诅咒指南
 description: Shape Shifter Curse 冒险整合服的生存手册——诅咒、变身、魔法与更大的世界。
 section: 玩法指南
-order: 2
+order: 4
 ---
 
 幻形者诅咒（SSC）是一个以 **Shape Shifter Curse** 为核心的 Fabric 1.20.1 冒险整合服。你进入世界后大概率会被诅咒选中——身体不再完全属于你，而这正是这个服所有故事的起点。

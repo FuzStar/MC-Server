@@ -2,7 +2,7 @@
 title: 兽化实验室指南
 description: 基于 Changed 的主题剧情服——机制、任务、生物与你在实验室里的生存法则。
 section: 玩法指南
-order: 3
+order: 5
 ---
 
 兽化实验室是一个基于 **Changed** 及其全套社区扩展（TrueTransfur、additional_transfurs、ChangedSynergy 等）搭建的 Forge 1.20.1 主题剧情服。规则只有一句话，也是这个服最著名的警告：
