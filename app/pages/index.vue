@@ -37,7 +37,7 @@ const sloganParts = computed(() => {
   <div>
     <!-- Hero：星港夜空，全站唯一的深色时刻 -->
     <UContainer class="pt-6 pb-4 md:pt-10">
-      <div class="night-sky relative overflow-hidden rounded-2xl">
+      <div class="night-sky relative overflow-hidden rounded-2xl dark:border dark:border-white/10">
         <!-- 三维星空（WebGL，仅客户端） -->
         <ClientOnly>
           <HeroSky />

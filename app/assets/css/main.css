@@ -8,24 +8,85 @@
     "SimSun", serif;
 }
 
-/* 暖纸底色（浅色模式） */
+/* 雾港晨光底色（浅色模式）：海边清晨的湿气 */
 :root {
-  --ui-bg: #faf6ee;
-  --ui-bg-muted: #f2ecdf;
-  --ui-bg-elevated: #fffdf8;
-  --ui-bg-accented: #efe6d3;
-  --ui-border: #e6dcc6;
-  --ui-border-muted: #eee6d5;
+  --ui-bg: #eef1f6;
+  --ui-bg-muted: #e3e8f0;
+  --ui-bg-elevated: #fcfcfe;
+  --ui-bg-accented: #e6ecf5;
+  --ui-border: #d9e0eb;
+  --ui-border-muted: #e4e9f1;
 }
 
-/* 暖炭底色（深色模式） */
+/* 深夜港底色（深色模式）：全站皆夜 */
 html.dark {
-  --ui-bg: #171410;
-  --ui-bg-muted: #211c16;
-  --ui-bg-elevated: #26201a;
-  --ui-bg-accented: #2d2620;
-  --ui-border: #352d24;
-  --ui-border-muted: #2c261f;
+  --ui-bg: #0b0d14;
+  --ui-bg-muted: #12151f;
+  --ui-bg-elevated: #151a26;
+  --ui-bg-accented: #1a2130;
+  --ui-border: #232b3c;
+  --ui-border-muted: #1c2330;
+}
+
+/* ---------- 全站动态氛围：港雾缓流 ---------- */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mist {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+/* 晨光（浅色）：暖白日光晕 + 淡雾蓝 */
+.mist--sun {
+  width: 72vw;
+  height: 72vw;
+  top: -28vw;
+  right: -16vw;
+  background: radial-gradient(closest-side, rgba(255, 250, 238, 0.85), transparent 70%);
+  animation: mist-a 110s ease-in-out infinite alternate;
+}
+.mist--sea {
+  width: 56vw;
+  height: 56vw;
+  bottom: -18vw;
+  left: -14vw;
+  background: radial-gradient(closest-side, rgba(186, 202, 232, 0.55), transparent 70%);
+  animation: mist-b 140s ease-in-out infinite alternate;
+}
+.mist--lamp {
+  width: 40vw;
+  height: 40vw;
+  bottom: -12vw;
+  right: 6vw;
+  background: radial-gradient(closest-side, rgba(244, 205, 150, 0.35), transparent 70%);
+  animation: mist-c 90s ease-in-out infinite alternate;
+}
+/* 夜雾（深色）：靛蓝夜雾 + 远处港灯 */
+html.dark .mist--sun {
+  background: radial-gradient(closest-side, rgba(96, 116, 190, 0.14), transparent 70%);
+}
+html.dark .mist--sea {
+  background: radial-gradient(closest-side, rgba(58, 76, 132, 0.16), transparent 70%);
+}
+html.dark .mist--lamp {
+  background: radial-gradient(closest-side, rgba(245, 158, 11, 0.07), transparent 70%);
+}
+@keyframes mist-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-7vw, 5vw, 0) scale(1.08); }
+}
+@keyframes mist-b {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to { transform: translate3d(6vw, -4vw, 0) scale(1); }
+}
+@keyframes mist-c {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-4vw, -6vw, 0) scale(1.1); }
 }
 
 /* 星港夜空：深夜蓝紫渐变 + 星点 + 港灯暖光 + 暗角 */
@@ -62,10 +123,10 @@ html.dark {
   transition: box-shadow 0.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .lift:hover {
-  box-shadow: 0 1px 2px rgba(31, 27, 22, 0.05), 0 8px 24px rgba(31, 27, 22, 0.06);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.07);
 }
 html.dark .lift:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 /* ---------- 全局细节 ---------- */
@@ -92,13 +153,13 @@ h3 {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d8c9a6;
+  background: #c4cddc;
   border: 3px solid transparent;
   border-radius: 9999px;
   background-clip: content-box;
 }
 html.dark ::-webkit-scrollbar-thumb {
-  background: #3a3226;
+  background: #2a3446;
   border: 3px solid transparent;
   background-clip: content-box;
 }
@@ -165,7 +226,8 @@ html.dark ::-webkit-scrollbar-thumb {
 @media (prefers-reduced-motion: reduce) {
   .star-layer,
   .lantern,
-  .lantern-glow {
+  .lantern-glow,
+  .mist {
     animation: none;
   }
   .star-layer {
