@@ -2,13 +2,13 @@
 import { site } from '~/data/site.config'
 
 const nav = [
-  { label: '世界', to: '/#servers' },
-  { label: '动态', to: '/news' },
-  { label: '文档', to: '/docs' },
-  { label: '加入', to: '/join' },
-  { label: '规则', to: '/rules' },
-  { label: '封禁公示', to: '/bans' },
-  { label: '赞助', to: '/sponsor' },
+  { label: '世界', to: '/#servers', icon: 'i-lucide-globe' },
+  { label: '动态', to: '/news', icon: 'i-lucide-newspaper' },
+  { label: '文档', to: '/docs', icon: 'i-lucide-book-open' },
+  { label: '加入', to: '/join', icon: 'i-lucide-door-open' },
+  { label: '规则', to: '/rules', icon: 'i-lucide-scroll-text' },
+  { label: '封禁公示', to: '/bans', icon: 'i-lucide-shield' },
+  { label: '赞助', to: '/sponsor', icon: 'i-lucide-heart-handshake' },
 ]
 
 const mobileOpen = ref(false)
@@ -22,14 +22,16 @@ const mobileOpen = ref(false)
         <span class="text-base font-medium">{{ site.name }}</span>
       </NuxtLink>
 
-      <nav class="hidden items-center gap-1 sm:flex">
+      <nav class="hidden items-center gap-0.5 sm:flex">
         <UButton
           v-for="item in nav"
           :key="item.to"
           :to="item.to"
           :label="item.label"
+          :icon="item.icon"
           color="neutral"
           variant="ghost"
+          size="sm"
         />
         <UButton
           v-if="site.blueMapUrl"
@@ -88,6 +90,7 @@ const mobileOpen = ref(false)
             :key="item.to"
             :to="item.to"
             :label="item.label"
+            :icon="item.icon"
             color="neutral"
             variant="ghost"
             size="lg"
