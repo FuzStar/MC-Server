@@ -33,12 +33,6 @@ function formatDate(date: string) {
     : d.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })
 }
 
-const tagTone: Record<string, 'primary' | 'secondary' | 'warning' | 'neutral'> = {
-  公告: 'primary',
-  更新: 'secondary',
-  活动: 'warning',
-}
-
 useSeoMeta({
   title: () => `${post.value?.title} — 暖绒星港`,
   description: () => post.value?.description ?? '',
@@ -54,9 +48,7 @@ useSeoMeta({
     </NuxtLink>
 
     <div class="mt-8 flex flex-wrap items-center gap-2.5">
-      <UBadge :color="tagTone[post.tag] ?? 'neutral'" variant="soft" size="sm">
-        {{ post.tag }}
-      </UBadge>
+      <span class="font-mono text-xs text-muted">{{ post.tag }}</span>
       <time class="font-mono text-xs text-muted">{{ formatDate(post.date) }}</time>
     </div>
 

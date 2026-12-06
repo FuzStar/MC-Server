@@ -63,28 +63,30 @@ function label(id: string) {
 
 <template>
   <div class="rounded-xl bg-elevated p-5">
-    <p class="mb-3 mt-0 text-sm text-muted">今晚的星港</p>
+    <p class="mb-3 mt-0 font-mono text-xs text-muted">今晚的星港</p>
 
     <div
       v-for="server in servers"
       :key="server.id"
-      class="flex items-center justify-between border-b border-default py-2.5 last:border-0"
+      class="flex items-center justify-between gap-4 border-b border-default py-2.5 last:border-0"
     >
-      <div>
-        <p class="m-0 text-sm font-medium">{{ server.name }}</p>
+      <div class="min-w-0">
+        <p class="m-0 truncate text-sm font-medium">{{ server.name }}</p>
         <p class="m-0 font-mono text-xs text-muted">{{ server.address }}</p>
       </div>
-      <div class="text-right">
-        <UBadge
-          :color="statusOf(server.id)?.state === 'online' ? 'success' : 'neutral'"
-          variant="soft"
-          size="sm"
-        >
-          {{ label(server.id) }}
-        </UBadge>
+      <div class="shrink-0 text-right">
+        <!-- 暖灯点：亮 = 在线 -->
+        <span class="inline-flex items-center gap-1.5">
+          <span
+            class="size-1.5 rounded-full"
+            :class="statusOf(server.id)?.state === 'online' ? 'bg-amber-400' : 'bg-border'"
+            aria-hidden="true"
+          />
+          <span class="text-xs text-muted">{{ label(server.id) }}</span>
+        </span>
         <p
           v-if="statusOf(server.id)?.players"
-          class="m-0 mt-1 font-mono text-xs text-muted"
+          class="m-0 mt-0.5 font-mono text-xs tabular-nums text-muted"
         >
           {{ statusOf(server.id)!.players }}
           <span v-if="statusOf(server.id)!.ping !== undefined">· {{ statusOf(server.id)!.ping }}ms</span>

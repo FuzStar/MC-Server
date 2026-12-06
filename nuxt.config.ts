@@ -19,7 +19,12 @@ export default defineNuxtConfig({
     fonts: false,
   },
 
-  css: ['~/assets/css/main.css'],
+  css: [
+    // 思源宋体自托管（fontsource 按 unicode-range 分片，只加载用到的字形）
+    '@fontsource/noto-serif-sc/500.css',
+    '@fontsource/noto-serif-sc/600.css',
+    '~/assets/css/main.css',
+  ],
 
   app: {
     head: {

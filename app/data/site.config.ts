@@ -8,7 +8,7 @@ export const site = {
   name: '暖绒星港',
   nameEn: 'FuzStar Harbor',
   org: 'FuzzStar',
-  slogan: '愿你在星港，遇见同好，也遇见自己。',
+  slogan: '愿你在星港，遇见同好，也遇见自己',
   eyebrow: 'FuzzStar 旗下 · 兽圈社区 Minecraft 服务器',
   intro:
     '三个风格不同的世界，一群毛茸茸的伙伴。无白名单，进服即玩；Java 版与基岩版互通，随时等你上线。',

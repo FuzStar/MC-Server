@@ -18,13 +18,7 @@ const mobileOpen = ref(false)
   <header class="sticky top-0 z-40 border-b border-default bg-default/80 backdrop-blur">
     <UContainer class="flex h-16 items-center justify-between gap-4">
       <NuxtLink to="/" class="flex items-center gap-2.5">
-        <svg class="size-5 shrink-0" viewBox="0 0 18 18" aria-hidden="true">
-          <path
-            d="M9 1l2.2 5.4L17 7.6l-4.2 3.6 1.3 5.8L9 13.9 3.9 17l1.3-5.8L1 7.6l5.8-1.2z"
-            fill="currentColor"
-            class="text-primary"
-          />
-        </svg>
+        <BrandMark class="text-base text-primary" />
         <span class="text-base font-medium">{{ site.name }}</span>
       </NuxtLink>
 

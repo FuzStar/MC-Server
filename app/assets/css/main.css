@@ -4,7 +4,7 @@
 @theme {
   --font-sans: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei",
     "Noto Sans SC", system-ui, sans-serif;
-  --font-serif: "Source Han Serif SC", "Noto Serif SC", "STZhongsong",
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "STZhongsong",
     "SimSun", serif;
 }
 
@@ -28,8 +28,9 @@ html.dark {
   --ui-border-muted: #2c261f;
 }
 
-/* 星港夜空：深夜蓝紫渐变 + 星点 + 港灯暖光 */
+/* 星港夜空：深夜蓝紫渐变 + 星点 + 港灯暖光 + 暗角 */
 .night-sky {
+  position: relative;
   background:
     radial-gradient(560px 260px at 76% 96%, rgba(245, 158, 11, 0.18), transparent 70%),
     radial-gradient(320px 160px at 18% 8%, rgba(129, 140, 248, 0.12), transparent 70%),
@@ -45,21 +46,40 @@ html.dark {
     linear-gradient(168deg, #131828 0%, #1c2338 52%, #2a2135 100%);
 }
 
-/* 卡片悬停浮起 */
+/* 暗角：让视线沉进场景中央 */
+.night-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(130% 100% at 50% 38%, transparent 55%, rgba(6, 9, 18, 0.4) 100%);
+}
+
+/* 卡片悬停：表面反馈，不做位移 */
 .lift {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  transition: box-shadow 0.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .lift:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 32px -12px rgba(120, 84, 20, 0.18);
+  box-shadow: 0 1px 2px rgba(31, 27, 22, 0.05), 0 8px 24px rgba(31, 27, 22, 0.06);
 }
 html.dark .lift:hover {
-  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 /* ---------- 全局细节 ---------- */
 html {
   scroll-behavior: smooth;
+  /* 中文行断：收尾标点不上行首 */
+  line-break: strict;
+}
+
+/* 标题断行平衡，避免最后一行只剩一个字 */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 ::selection {
   background: rgba(245, 158, 11, 0.3);
@@ -124,41 +144,6 @@ html.dark ::-webkit-scrollbar-thumb {
   }
 }
 
-/* 流星：每 11 秒划过一次 */
-.shooting-star {
-  position: absolute;
-  top: 13%;
-  left: 6%;
-  width: 140px;
-  height: 1.5px;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 241, 209, 0) 0%,
-    rgba(255, 241, 209, 0.9) 55%,
-    rgba(255, 241, 209, 0) 100%
-  );
-  opacity: 0;
-  animation: shoot 11s ease-in 3s infinite;
-}
-@keyframes shoot {
-  0% {
-    transform: translateX(-60px) rotate(16deg);
-    opacity: 0;
-  }
-  3% {
-    opacity: 0.85;
-  }
-  9% {
-    transform: translateX(380px) rotate(16deg);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(380px) rotate(16deg);
-    opacity: 0;
-  }
-}
-
 /* 灯塔灯室呼吸 */
 .lantern {
   animation: lantern 3.5s ease-in-out infinite;
@@ -179,7 +164,6 @@ html.dark ::-webkit-scrollbar-thumb {
 /* 尊重减弱动效偏好 */
 @media (prefers-reduced-motion: reduce) {
   .star-layer,
-  .shooting-star,
   .lantern,
   .lantern-glow {
     animation: none;

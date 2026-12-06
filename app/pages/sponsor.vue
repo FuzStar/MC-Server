@@ -35,7 +35,7 @@ useSeoMeta({
 
 <template>
   <UContainer class="max-w-3xl py-12 md:py-16">
-    <p class="mb-2 mt-0 text-sm text-muted">赞助</p>
+    <p class="mb-2 mt-0 font-mono text-xs text-muted">赞助</p>
     <h1 class="m-0 font-serif text-3xl font-medium md:text-4xl">
       {{ sponsorIntro.title }}
     </h1>
@@ -80,7 +80,7 @@ useSeoMeta({
         >
           <div class="mb-3 flex items-baseline justify-between gap-2">
             <h3 class="m-0 text-base font-medium">{{ tier.name }}</h3>
-            <span class="font-mono text-sm text-primary">{{ tier.price }}</span>
+            <span class="font-mono text-sm tabular-nums text-highlighted">{{ tier.price }}</span>
           </div>
           <ul class="m-0 list-none p-0 text-sm">
             <li
@@ -88,7 +88,7 @@ useSeoMeta({
               :key="perk"
               class="mb-1.5 flex items-start gap-2 text-muted"
             >
-              <UIcon name="i-lucide-check" class="mt-1 size-3.5 shrink-0 text-primary" />
+              <UIcon name="i-lucide-check" class="mt-1 size-3.5 shrink-0 text-muted" />
               <span>{{ perk }}</span>
             </li>
           </ul>

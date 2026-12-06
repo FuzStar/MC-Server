@@ -87,7 +87,7 @@ useSeoMeta({
 
       <!-- 正文 -->
       <div class="min-w-0 flex-1">
-        <p class="mb-2 mt-0 text-sm text-muted">{{ doc?.section }}</p>
+        <p class="mb-2 mt-0 font-mono text-xs text-muted">{{ doc?.section }}</p>
         <h1 class="m-0 font-serif text-3xl font-medium md:text-4xl">
           {{ doc?.title }}
         </h1>

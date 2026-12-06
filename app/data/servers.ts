@@ -24,6 +24,9 @@ export interface ServerEntry {
   features: string[]
   /** 适合谁玩 */
   fits: string
+  /** 门牌画（卡片顶部的场景图，public/ 下路径） */
+  image?: string
+  imageAlt?: string
 }
 
 export const servers: ServerEntry[] = [
@@ -36,7 +39,7 @@ export const servers: ServerEntry[] = [
     address: 'play.fuzstar.net',
     bedrockPort: 40026,
     version: 'Java 多版本兼容 · 基岩版同地址直连',
-    tagline: '慢下来，过日子。',
+    tagline: '慢下来，过日子',
     description:
       '星港的主线世界，也是大多数人落脚的地方。圈一块地盖个窝，开一家小店，或者单纯种田钓鱼看日落——这个服只要求一件事：别动别人的东西。',
     features: [
@@ -48,6 +51,8 @@ export const servers: ServerEntry[] = [
       '网页在线地图，上班摸鱼也能看看自己的家',
     ],
     fits: '想安家过日子、玩经济、做建筑的玩家。',
+    image: '/images/servers/survival.webp',
+    imageAlt: '暖绒大陆的黄昏：麦田、村落、晚霞与远山上的灯塔',
   },
   {
     id: 'ssc',
@@ -57,7 +62,7 @@ export const servers: ServerEntry[] = [
     tone: 'sky',
     address: 'ssc.fuzstar.net',
     version: '需要 Fabric 1.20.1 客户端',
-    tagline: '诅咒落在身上，故事由此开始。',
+    tagline: '诅咒落在身上，故事由此开始',
     description:
       '以幻形者诅咒（Shape Shifter Curse）为核心的冒险整合服：你会被诅咒选中，在幻形与本能之间求生，而这个世界远比你想象的大。',
     features: [
@@ -68,6 +73,8 @@ export const servers: ServerEntry[] = [
       '多人协作与探索并重，建议结伴开荒',
     ],
     fits: '喜欢探索、任务和变身设定的冒险玩家。',
+    image: '/images/servers/ssc.webp',
+    imageAlt: '幻形者的雾林：幽蓝萤光、巨木与苔藓覆盖的遗迹祭坛',
   },
   {
     id: 'changed',
@@ -77,7 +84,7 @@ export const servers: ServerEntry[] = [
     tone: 'rose',
     address: 'changed.fuzstar.net',
     version: '需要 Forge 1.20.1 客户端',
-    tagline: '别被抓到。抓到就是它们的一员。',
+    tagline: '别被抓到。抓到就是它们的一员',
     description:
       '基于 Changed 及其全套社区扩展搭建的主题世界，搭配任务系统讲述实验室里的故事——每一次接触，都可能是你兽化的开始。',
     features: [
@@ -88,5 +95,7 @@ export const servers: ServerEntry[] = [
       '变身后形态各异，接触源需要自己摸索',
     ],
     fits: '熟悉 Changed 设定、想体验变身玩法的玩家。',
+    image: '/images/servers/changed.webp',
+    imageAlt: '地下实验室的走廊：青绿色培养罐、管线与昏暗的警示灯',
   },
 ]

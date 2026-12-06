@@ -31,7 +31,7 @@ useSeoMeta({
 
 <template>
   <UContainer class="max-w-3xl py-12 md:py-16">
-    <p class="mb-2 mt-0 text-sm text-muted">文档</p>
+    <p class="mb-2 mt-0 font-mono text-xs text-muted">文档</p>
     <h1 class="m-0 font-serif text-3xl font-medium md:text-4xl">
       文档中心
     </h1>

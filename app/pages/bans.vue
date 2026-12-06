@@ -130,9 +130,9 @@ const typeLabel: Record<string, string> = {
 
 <template>
   <UContainer class="max-w-3xl py-12 md:py-16">
-    <p class="mb-2 mt-0 text-sm text-muted">封禁公示</p>
+    <p class="mb-2 mt-0 font-mono text-xs text-muted">封禁公示</p>
     <h1 class="m-0 font-serif text-3xl font-medium md:text-4xl">
-      处罚记录，摊开给你看。
+      处罚记录，摊开给你看
     </h1>
     <p class="mt-4 mb-0 leading-relaxed text-muted">
       所有处罚直接读自服务器处罚数据库，包括被封禁的玩家、原因与期限。投诉与申诉请走 QQ 群找管理组。

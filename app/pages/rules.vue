@@ -8,9 +8,9 @@ useSeoMeta({
 
 <template>
   <UContainer class="max-w-3xl py-12 md:py-16">
-    <p class="mb-2 mt-0 text-sm text-muted">规则</p>
+    <p class="mb-2 mt-0 font-mono text-xs text-muted">规则</p>
     <h1 class="m-0 font-serif text-3xl font-medium md:text-4xl">
-      规矩不多，但都在这儿了。
+      规矩不多，但都在这儿了
     </h1>
     <p class="mt-4 mb-0 leading-relaxed text-muted">
       星港相信成年人的自觉：大部分规则归结起来只有一句话——
