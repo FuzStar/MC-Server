@@ -9,6 +9,7 @@ const nav = [
   { label: '规则', to: '/rules', icon: 'i-lucide-scroll-text' },
   { label: '封禁公示', to: '/bans', icon: 'i-lucide-shield' },
   { label: '赞助', to: '/sponsor', icon: 'i-lucide-heart-handshake' },
+  { label: '友链', to: '/links', icon: 'i-lucide-link' },
 ]
 
 const mobileOpen = ref(false)
@@ -22,7 +23,7 @@ const mobileOpen = ref(false)
         <span class="text-base font-medium">{{ site.name }}</span>
       </NuxtLink>
 
-      <nav class="hidden items-center gap-0.5 sm:flex">
+      <nav class="hidden items-center gap-0.5 lg:flex">
         <UButton
           v-for="item in nav"
           :key="item.to"
@@ -55,8 +56,8 @@ const mobileOpen = ref(false)
         />
       </nav>
 
-      <!-- 移动端：QQ 群主 CTA 常驻 + 汉堡菜单收纳其余导航 -->
-      <div class="flex items-center gap-1.5 sm:hidden">
+      <!-- 移动端/中屏：QQ 群主 CTA 常驻 + 汉堡菜单收纳其余导航 -->
+      <div class="flex items-center gap-1.5 lg:hidden">
         <UButton
           :to="site.qq.joinUrl"
           external
