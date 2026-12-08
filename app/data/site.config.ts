@@ -61,6 +61,15 @@ export const site = {
     base: 'https://banapi.fuzstar.net',
   },
 
+  /** 友情链接（兽圈同好社区） */
+  friendLinks: [
+    {
+      name: 'FurCraft',
+      url: 'https://furcraft.top/',
+      desc: '在方块世界中，与毛毛共绘未来',
+    },
+  ],
+
   /** 页脚 */
   footer: {
     disclaimer: '本站为社区服务器官网，与 Mojang Studios 及 Microsoft 无官方关联。',

@@ -13,6 +13,25 @@ const year = new Date().getFullYear()
         <BrandMark class="text-lg text-primary/60" />
         <span class="h-px flex-1 bg-border" />
       </div>
+      <!-- 友情链接 -->
+      <div
+        v-if="site.friendLinks?.length"
+        class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1.5"
+      >
+        <NuxtLink
+          to="/links"
+          class="font-mono text-xs text-muted underline-offset-4 hover:text-default hover:underline"
+        >友链</NuxtLink>
+        <a
+          v-for="link in site.friendLinks"
+          :key="link.url"
+          :href="link.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          :title="link.desc"
+          class="text-sm text-muted underline-offset-4 transition-colors hover:text-default hover:underline"
+        >{{ link.name }}</a>
+      </div>
       <div
         class="mt-6 flex flex-col items-start gap-2 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"
       >
